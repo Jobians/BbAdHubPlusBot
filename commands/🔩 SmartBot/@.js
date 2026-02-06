@@ -21,7 +21,7 @@ function apiRequest(options) {
 	if (!options || !options.method || !options.endpoint) {
 		throw new Error('apiRequest: method and endpoint are required');
 	}
-	
+
 	const apiKey = AdminPanel.getFieldValue({
 		panel_name: 'BotConfig',
 		field_name: 'ADHUB_API_KEY',
@@ -75,45 +75,63 @@ function removeLeadingEmoji(str) {
 }
 
 function isCampaignReadyToSave(draft) {
-  return (
-    draft.advert_id &&
-    draft.broadcasting_type &&
-    typeof draft.cpm === 'number' &&
-    typeof draft.sending_limit === 'number'
-  );
+	return (
+		draft.advert_id &&
+		draft.broadcasting_type &&
+		typeof draft.cpm === 'number' &&
+		typeof draft.sending_limit === 'number'
+	);
 }
 
 function fillTemplate(template, values) {
-  return template.replace(/\{(\w+)\}/g, (_, key) => {
-    return values[key] ?? '–';
-  });
+	return template.replace(/\{(\w+)\}/g, (_, key) => {
+		return values[key] ?? '–';
+	});
 }
 
 function formatTimeAgo(timestamp) {
-  if (!timestamp) return '–';
+	if (!timestamp) return '–';
 
-  const now = Date.now();
-  const { timeUnits } = smartBot.langData.titles;
-  const elapsedMs = now - new Date(timestamp).getTime();
+	const now = Date.now();
+	const { timeUnits } = smartBot.langData.titles;
+	const elapsedMs = now - new Date(timestamp).getTime();
 
-  const units = [
-    { key: 'day', ms: 1000 * 60 * 60 * 24 },
-    { key: 'hour', ms: 1000 * 60 * 60 },
-    { key: 'minute', ms: 1000 * 60 },
-    { key: 'second', ms: 1000 },
-  ];
+	const units = [
+		{ key: 'day', ms: 1000 * 60 * 60 * 24 },
+		{ key: 'hour', ms: 1000 * 60 * 60 },
+		{ key: 'minute', ms: 1000 * 60 },
+		{ key: 'second', ms: 1000 },
+	];
 
-  for (const { key, ms } of units) {
-    const amount = Math.floor(elapsedMs / ms);
-    if (amount > 0) {
-      const label = amount === 1 ? timeUnits[key].singular : timeUnits[key].plural;
-      return `${amount} ${label} ${timeUnits.agoLabel}`;
-    }
-  }
+	for (const { key, ms } of units) {
+		const amount = Math.floor(elapsedMs / ms);
+		if (amount > 0) {
+			const label =
+				amount === 1 ? timeUnits[key].singular : timeUnits[key].plural;
+			return `${amount} ${label} ${timeUnits.agoLabel}`;
+		}
+	}
 
-  return timeUnits.justNowLabel;
+	return timeUnits.justNowLabel;
 }
 
 function formatDateOnly(ts) {
-  return ts?.split('T')[0] ?? '–';
+	return ts?.split('T')[0] ?? '–';
 }
+
+function calculateTotalCost(baseCpm, sendingLimit) {
+	const adminPercentRaw = AdminPanel.getFieldValue({
+		panel_name: 'BotConfig',
+		field_name: 'ADMIN_PROFIT_PERCENT',
+	});
+	const adminPercent =
+		Number(adminPercentRaw) >= 0 ? Number(adminPercentRaw) : 0;
+
+	if (baseCpm <= 0 || sendingLimit <= 0) return 0;
+
+	const finalCpm = baseCpm * (1 + adminPercent / 100);
+	const totalCost = (sendingLimit / 1000) * finalCpm;
+
+	return Number(totalCost.toFixed(2));
+}
+

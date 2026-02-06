@@ -1,18 +1,24 @@
 /*CMD
   command: /setup
   help: 
-  need_reply: 
+  need_reply: false
   auto_retry_time: 
   folder: ⚙️ Setup
-  answer: 
-  keyboard: 
+
+  <<ANSWER
+
+  ANSWER
+
+  <<KEYBOARD
+
+  KEYBOARD
   aliases: 
   group: 
 CMD*/
 
-// Bot.sendMessage('⚠️ Setup command NOT executed. See /setup code for details.');
+Bot.sendMessage('⚠️ Setup command NOT executed. See /setup code for details.');
 // after setup you need to comment this line:
-// return
+return
 
 // Define supported languages for the bot
 const languages = ['en', 'hi'];
@@ -38,7 +44,7 @@ const panel = {
       name: 'ADHUB_API_KEY',
       title: 'AdHub.plus API Key',
       description: 'API key for AdHub.plus integration',
-      type: 'string',
+      type: 'password',
       placeholder: 'e.g. adhub_xxxxxxxxxxxxxxxxxxxx',
       value: ''
     },
@@ -46,7 +52,7 @@ const panel = {
       name: 'OXAPAY_MERCHANT_KEY',
       title: 'OxaPay Merchant Key',
       description: 'Enter your OxaPay merchant key here',
-      type: 'string',
+      type: 'password',
       placeholder: 'e.g. oxapay_xxxxxxxxxxxxxxxxxxxx',
       value: ''
     },
@@ -56,6 +62,14 @@ const panel = {
       description: 'Check to use sandbox mode for testing payments',
       type: 'checkbox',
       value: false
+    },
+    {
+      name: 'ADMIN_PROFIT_PERCENT',
+      title: 'Admin Profit %',
+      description: 'Set your profit percentage to add to CPM and total campaign cost',
+      type: 'integer',
+      placeholder: 'e.g. 5',
+      value: 1
     }
   ]
 };

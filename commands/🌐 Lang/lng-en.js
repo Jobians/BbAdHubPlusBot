@@ -248,7 +248,7 @@ const LANG = {
 		chooseCampaignType: '📢 <b>Choose a Campaign Type</b>\n\n{campaign_types}',
 
 		campaignInfo:
-			'📊 <b>Campaign Information Overview</b>\n<i>This summary shows the key details and progress of your campaign.</i>\n\n📌 <b>General</b>\n• ID: {campaign_id}\n• Status: {status}\n• Created: {created_at}\n• Updated: {updated_at}\n• Refreshed: {refreshed_at}\n\n📡 <b>Delivery</b>\n• Type: {broadcasting_type}\n• CPM: {cpm}\n• Sending Limit: {sending_limit}\n• Delivered: {sending_count}\n\n📢 <b>Advert</b>\n• Advert ID: {advert_id}',
+			'📊 <b>Campaign Information Overview</b>\n<i>This summary shows the key details and progress of your campaign.</i>\n\n📌 <b>General</b>\n• ID: {campaign_id}\n• Status: {status}\n• Created: {created_at}\n• Updated: {updated_at}\n• Refreshed: {refreshed_at}\n\n📡 <b>Delivery</b>\n• Type: {broadcasting_type}\n• CPM: {cpm}\n• Sending Limit: {sending_limit}\n• Delivered: {sending_count}\n\n💰 <b>Cost</b>\n• Total Cost: ${total_cost}\n\n📢 <b>Advert</b>\n• Advert ID: {advert_id}',
 
 		deposit: {
 			minimum: 1,

@@ -235,7 +235,7 @@ const LANG = {
 			'📢 <b>Campaign Type choose karo</b>\n\n{campaign_types}',
 
 		campaignInfo:
-			'📊 <b>Campaign Information Overview</b>\n<i>Ye summary tumhare campaign ke key details aur progress dikhata hai.</i>\n\n📌 <b>General</b>\n• ID: {campaign_id}\n• Status: {status}\n• Created: {created_at}\n• Updated: {updated_at}\n• Refreshed: {refreshed_at}\n\n📡 <b>Delivery</b>\n• Type: {broadcasting_type}\n• CPM: {cpm}\n• Sending Limit: {sending_limit}\n• Delivered: {sending_count}\n\n📢 <b>Advert</b>\n• Advert ID: {advert_id}',
+			'📊 <b>Campaign Information Overview</b>\n<i>Ye summary tumhare campaign ke key details aur progress dikhata hai.</i>\n\n📌 <b>General</b>\n• ID: {campaign_id}\n• Status: {status}\n• Created: {created_at}\n• Updated: {updated_at}\n• Refreshed: {refreshed_at}\n\n📡 <b>Delivery</b>\n• Type: {broadcasting_type}\n• CPM: {cpm}\n• Sending Limit: {sending_limit}\n• Delivered: {sending_count}\n\n💰 <b>Cost</b>\n• Total Kharcha: ${total_cost}\n\n📢 <b>Advert</b>\n• Advert ID: {advert_id}',
 
 		deposit: {
 			minimum: 1,
