@@ -1,84 +1,89 @@
-# BbAdHubPlusBot - chat bot
-It is repository for chat bot: [@BbAdHubPlusBot](https://t.me/BbAdHubPlusBot)
+# 🚀 AdHub.plus Reseller Bot
 
-## What it is?
-This repository can be imported to [Bots.Business](https://bots.business) as a worked chat bot.
+**AdHub.plus Reseller Bot** is a Telegram bot that lets you offer advertising services powered by AdHub.plus. Users can create and manage campaigns through the bot, while **you, as the bot owner, earn profit on each campaign** by setting a markup percentage.  
 
-[Bots.Business](https://bots.business) - it is probably the first CBPaaS - Chat Bot Platform as a Service.
+This provides a turnkey solution to run a Telegram-based ad service without handling users or payments manually.  
 
-A CBPaaS is a cloud-based platform that enables developers to create chatbots without needing to build backend infrastructure.
+![Bot Screenshot](https://i.ibb.co/G31697WZ/adhub-bot-screenshot.png)
 
-## Create your own bot for Telegram from this Git repo
+---
 
-How to create bot?
-1. Create bot with [@BotFather](https://telegram.me/BotFather) and take Secret Token
-2. Create bot in App and add Secret Token
-3. Add Public Key from App as [Deploy key](https://developer.github.com/v3/guides/managing-deploy-keys/#deploy-keys) with read access (and write access for bot exporting if you need it)
-4. Do import for this git repo
+## 📑 Table of Contents
 
-Now you can talk with yours new Telegram Bot
+- [Features](#features)  
+- [Bot Setup](#bot-setup)  
+- [FAQ](#faq)  
 
-See [more](https://help.bots.business/getting-started)
+---
 
-## Commands - in commands folder
-File name - it is command name (Bot it can be rewritten in command description)
+## ✨ Features
 
-Command can have: `name`, `help`, `aliases` (second names), `answer`, `keyboard`, `scnarios` (for simple logic) and other options.
+- Offer advertising campaigns to Telegram users via your bot.  
+- Full campaign management: create, schedule, and track campaigns.  
+- Multiple broadcasting types: Active AD, Mass 24h, All Users AD.  
+- Real-time tracking of campaign performance and delivery stats.  
+- Secure deposit handling and user balance management.  
+- Configure a **profit percentage** for each campaign to earn revenue.  
+- Multi-language support (English / Hinglish) for wider reach.  
+- Clean inline keyboard navigation for an intuitive user experience.  
 
-### Command description
-It is file header:
+---
 
-    /*CMD
-      command: /test
-      help: this is help for ccommand
-      need_reply: [ true or false here ]
-      auto_retry_time: [ time in sec ]
-      answer: it is example answer for /test command
-      keyboard: button1, button2
-      aliases: /test2, /test3
-    CMD*/
+## ⚙️ Bot Setup
 
-See [more](https://help.bots.business/commands)
+1. **Create your Telegram bot** via [@BotFather](https://t.me/BotFather).  
 
-### Command body
-It is command code in JavaScript.
-Use Bot Java Script for logic in command.
+2. **Get API keys**:  
+   - AdHub API key: [https://adhub.plus](https://adhub.plus/profile)  
+   - OxaPay API key: [https://oxapay.com/?ref=6602883](https://oxapay.com/?ref=6602883)  
 
-For example:
-> Bot.sendMessage(2+2);
+3. **Install the bot** from [Bots.Business Store](https://bots.business).  
 
-See [more](https://help.bots.business/scenarios-and-bjs)
+4. **Set the bot token** you got from BotFather.  
 
+5. **Comment the return statement** in the `/setup` command code **before opening the command**.  
+   - ![Comment Return Statement](https://i.ibb.co/sd3nq6td/adhub-setup-comment-screenshot.png)
 
-## Libraries - in libs folder
-You can store common code in the libs folder. File name - it is library name.
+6. **Open your Telegram bot** and run the `/setup` command.  
 
-For example code in myLib.js:
+7. **Go to Bots.Business admin panel** and enter your:  
+   - AdHub API key  
+   - OxaPay API key  
+   - Profit percentage (your profit as the bot owner)  
+   - ![Admin Panel API Keys](https://i.ibb.co/2YYcqBTX/adhub-admin-panel-screenshot.png)
 
-    function hello(){ Bot.sendMessage("Hello from lib!") }
-    function goodbye(name){ Bot.sendMessage("Goodbye, " + name) }
+8. **Uncomment the return statement** in the `/setup` command code after setup.  
 
-    publish({
-      sayHello: hello,
-      sayGoodbyeTo: goodbye
-    })
+Your bot is now ready to run campaigns and generate profit for you. 🎉  
 
-then you can run in any bot's command:
+---
 
-    Libs.myLib.hello()
-    Libs.myLib.sayGoodbyeTo("Alice")
+## ❓ FAQ
 
-See [more](https://help.bots.business/git/library)
+**Q: Can I earn money running this bot?**  
+A: Yes, as the bot owner, you earn profit by setting a markup percentage. Users pay the final cost including your profit.  
 
-## Other bots example
-See other bots examples in the [github](https://github.com/bots-business?utf8=✓&tab=repositories&q=&type=public&language=javascript) or in the [Bot Store](https://bots.business/)
+**Q: Can users change the language?**  
+A: Yes, users can switch between English and Hinglish at any time via `/start`.  
 
+**Q: How does admin profit work?**  
+A: Admin sets a profit percentage, which is automatically added to the campaign CPM. Users only see the final cost including profit.  
 
-## Other help
-[Help.bots.business](https://help.bots.business)
+**Q: What if user balance is insufficient?**  
+A: Users receive a clear alert showing the total cost required for the campaign.  
 
-## API
-See [API](https://api.bots.business/docs#/docs/summary)
+**Q: Are there minimum CPM or sending limits?**  
+A: Yes, each broadcasting type has a minimum CPM. The sending limit must be at least 1000 users.  
 
+---
 
-![](https://bots.business/images/web-logo.png)
+## 💖 Support
+
+If you like this bot and want to support development, you can send a crypto tip here:  
+[🪙 Send a Crypto Tip](https://cwallet.com/t/TE6A6KMV)
+
+---
+
+## 📜 License
+
+MIT License © 2026 [JOBIANSTECHIE](https://github.com/jobians)
