@@ -224,24 +224,38 @@ if (!campaign_draft.id) {
 let messageText = titles.chooseCampaignType;
 
 if (campaign_draft.broadcasting_type) {
+	// Determine campaign status
 	const status = !campaign_draft.id
 		? titles.status.draft
 		: campaign_draft.enabled
 			? titles.status.active
 			: titles.status.disabled;
 
+	// Format last refreshed time
 	const lastRefreshed = campaign_draft.refreshed_at
 		? formatTimeAgo(campaign_draft.refreshed_at)
 		: '–';
 
-	messageText = fillTemplate(titles.campaignInfo, {
+	// Prepare template data
+	const templateData = {
 		...campaign_draft,
 		status,
 		refreshed_at: lastRefreshed,
 		campaign_id: campaign_draft.id,
 		created_at: formatDateOnly(campaign_draft.created_at),
 		updated_at: formatDateOnly(campaign_draft.updated_at),
-	});
+	};
+
+	// Include total_cost only if both fields are available
+	if (campaign_draft.cpm != null && campaign_draft.sending_limit != null) {
+		templateData.total_cost = calculateTotalCost(
+			campaign_draft.cpm,
+			campaign_draft.sending_limit,
+		);
+	}
+
+	// Fill campaign information template
+	messageText = fillTemplate(titles.campaignInfo, templateData);
 }
 
 // Send payload to smartBot

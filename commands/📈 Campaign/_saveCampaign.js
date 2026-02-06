@@ -37,9 +37,10 @@ if (content) {
 		} else {
 			// Update or add campaign for save/refresh
 			if (responseData) {
-				const { id: campaignId, sending_limit, cpm } = responseData;
+				const { id: campaignId, sending_limit, cpm: baseCpm } = responseData;
 				if (!campaigns[campaignId]) {
-					const cost = (sending_limit / 1000) * cpm;
+				  // Total cost including admin percentage
+					const cost = calculateTotalCost(baseCpm, sending_limit);
 					ResLib.userRes('balance').remove(cost);
 				}
 
@@ -127,9 +128,11 @@ if (!isRefresh && !isToggle && !isDelete) {
 }
 
 if (!isEditing) {
-	const total = (draft.sending_limit / 1000) * draft.cpm;
+	// Total cost including admin percentage
+	const totalCost = calculateTotalCost(draft.cpm, draft.sending_limit);
 
-	if (!ResLib.userRes('balance').have(total)) {
+	// Check if user has sufficient balance
+	if (!ResLib.userRes('balance').have(totalCost)) {
 		return Api.answerCallbackQuery({
 			show_alert: true,
 			callback_query_id: request.id,
